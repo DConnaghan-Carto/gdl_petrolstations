@@ -19,13 +19,14 @@ expression = (
 )
 
 geo_types = ["pt", "py"]
-geo_types = ["wales"]
+geo_types = ["_"]
 
 for term in geo_types:
     for filename in sorted(os.listdir(input_dir)):
         if term in filename:
             full_path = os.path.join(input_dir, filename)
-            base_name = os.path.splitext(filename)[0]  # Removes .gpkg
+            old_base_name = os.path.splitext(filename)[0]  # Removes .gpkg
+            base_name = old_base_name.replace("latest_", "", 1)
             fuel_output = os.path.join(output_dir, f"{base_name}_fuel.gpkg")
 
             # Load the layer
